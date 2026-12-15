@@ -8,7 +8,7 @@ export const STORY_CHAPTERS = [
     sceneType: 'missing-sequence',
     title: 'Chapter 1: The Missing Sequence',
     shortText:
-      'Power across Pattern City just flickered! The Central Bridge lights follow an arithmetic jump of +4 volts per lamp: 5, 9, 13, 17, ?. Help Tanvi & Byte find the missing bridge voltage!',
+      'Power across Pattern City just flickered! The Central Bridge lights follow an arithmetic jump of +4 volts per lamp: 5, 9, 13, 17, ?. Help Alex & Byte find the missing bridge voltage!',
     highlightQuote: 'In an arithmetic sequence, every consecutive step adds (or subtracts) the exact same number!',
     byteMood: 'curious',
     byteLine: 'Check the steady jump: 5 → 9 → 13 → 17. What voltage lights up Lamp 5?',
@@ -40,7 +40,7 @@ export const STORY_CHAPTERS = [
     sceneType: 'number-tower',
     title: 'Chapter 3: The Number Tower',
     shortText:
-      'To unlock the Clockwork Number Tower, Tanvi discovered two ancient staircases: Square floors (1, 4, 9, 16...) and Triangular balconies (1, 3, 6, 10...). Notice triangles add +2, +3, +4!',
+      'To unlock the Clockwork Number Tower, Alex discovered two ancient staircases: Square floors (1, 4, 9, 16...) and Triangular balconies (1, 3, 6, 10...). Notice triangles add +2, +3, +4!',
     highlightQuote: 'Square numbers build n × n grids; Triangular numbers stack 1 + 2 + 3 + ... + n!',
     byteMood: 'thinking',
     byteLine: 'We already stacked 1, 3, 6, 10 dots! Add +5 to unlock the 5th Triangular balcony!',

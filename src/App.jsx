@@ -10,6 +10,7 @@ import PracticePhase from './components/phases/PracticePhase.jsx';
 import ReflectPhase from './components/phases/ReflectPhase.jsx';
 import { createInitialProgressState } from './utils/scoring.js';
 import { evaluateBadges } from './utils/badgeEngine.js';
+import { preloadStoryImages } from './components/shared/PatternStoryIllustration.jsx';
 import { stopNarration, subscribeAudioNotice, unlockAudio, playSFX } from './utils/audio.js';
 
 const STORAGE_KEY = 'intellia_g8_math_patterns_v1';
@@ -41,6 +42,7 @@ export default function App() {
   }, [progress]);
 
   useEffect(() => {
+    preloadStoryImages();
     return subscribeAudioNotice((msg) => setAudioNotice(msg));
   }, []);
 

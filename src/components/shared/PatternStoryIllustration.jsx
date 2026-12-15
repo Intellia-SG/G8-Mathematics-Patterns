@@ -5,7 +5,7 @@ const SCENE_CONFIG = {
   'missing-sequence': {
     src: 'story/ch1.jpg',
     tag: 'BRIDGE VOLTAGE GLIMPSE',
-    alt: 'Tanvi and Byte examining a glowing holographic sequence 5, 9, 13, 17, ? connected by +4 arcs in their Maker Studio',
+    alt: 'Alex and Byte examining a glowing holographic sequence 5, 9, 13, 17, ? connected by +4 arcs in their Maker Studio',
     steps: ['5', '9', '13', '17', '?'],
     jumps: ['+4', '+4', '+4', '+4'],
     solvedValue: '21',
@@ -15,7 +15,7 @@ const SCENE_CONFIG = {
   'growing-garden': {
     src: 'story/ch2.jpg',
     tag: 'GARDEN GROWTH GLIMPSE',
-    alt: 'Tanvi and Byte inspecting glowing L-shaped mint and gold garden tile stages 1, 4, and 7 on their glass workbench',
+    alt: 'Alex and Byte inspecting glowing L-shaped mint and gold garden tile stages 1, 4, and 7 on their glass workbench',
     steps: ['S1: 1', 'S2: 4', 'S3: 7', 'S4: ?'],
     jumps: ['+3', '+3', '+3'],
     solvedValue: 'S4: 10',
@@ -25,7 +25,7 @@ const SCENE_CONFIG = {
   'number-tower': {
     src: 'story/ch3.jpg',
     tag: 'NUMBER TOWER GLIMPSE',
-    alt: 'Tanvi and Byte admiring glowing golden triangular sphere stacks beside an electric-blue square block tower',
+    alt: 'Alex and Byte admiring glowing golden triangular sphere stacks beside an electric-blue square block tower',
     steps: ['1', '3', '6', '10', '?'],
     jumps: ['+2', '+3', '+4', '+5'],
     solvedValue: '15',
@@ -35,7 +35,7 @@ const SCENE_CONFIG = {
   'rule-machine': {
     src: 'story/ch4.jpg',
     tag: 'RULE MACHINE GLIMPSE',
-    alt: 'Tanvi and Byte sending an amber n=10 beam into a floating glowing 3n + 2 glass prism',
+    alt: 'Alex and Byte sending an amber n=10 beam into a floating glowing 3n + 2 glass prism',
     steps: ['n = 10', '3(10) + 2', 'Result: ?'],
     jumps: ['input', '='],
     solvedValue: 'Result: 32',
@@ -45,7 +45,7 @@ const SCENE_CONFIG = {
   'restore-city': {
     src: 'story/ch5.jpg',
     tag: 'CITADEL BEACON GLIMPSE',
-    alt: 'Tanvi and Byte cheering over a glowing illuminated Pattern City hologram with a 2n + 1 beacon crest',
+    alt: 'Alex and Byte cheering over a glowing illuminated Pattern City hologram with a 2n + 1 beacon crest',
     steps: ['n = 6', '2(6) + 1', 'Beacon: ?'],
     jumps: ['rule', '='],
     solvedValue: 'Beacon: 13',
@@ -55,12 +55,30 @@ const SCENE_CONFIG = {
 };
 
 /**
+ * Preloads all 5 Story images into browser cache on app startup so Story loads instantaneously.
+ */
+let preloadedOnce = false;
+export function preloadStoryImages() {
+  if (preloadedOnce || typeof Image === 'undefined') return;
+  preloadedOnce = true;
+  Object.values(SCENE_CONFIG).forEach((cfg) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = assetUrl(cfg.src);
+  });
+}
+
+/**
  * Clean, high-contrast 3D Maker Studio storybook visual with smooth subtle motion,
- * unobstructed Tanvi & Byte artwork (no falling stars), and an interactive glossy math-jump glimpse bar.
+ * zero-delay stacked preloaded artwork, and an interactive glossy math-jump glimpse bar.
  */
 export default function PatternStoryIllustration({ sceneType = 'missing-sequence', solved = false }) {
   const cfg = SCENE_CONFIG[sceneType] || SCENE_CONFIG['missing-sequence'];
   const [pulseStep, setPulseStep] = useState(0);
+
+  useEffect(() => {
+    preloadStoryImages();
+  }, []);
 
   useEffect(() => {
     setPulseStep(0);
@@ -74,30 +92,42 @@ export default function PatternStoryIllustration({ sceneType = 'missing-sequence
 
   return (
     <div
-      key={sceneType}
       style={{
         position: 'relative',
         width: '100%',
         borderRadius: 20,
         overflow: 'hidden',
         background: '#120938',
-        animation: 'fadeIn 0.35s ease',
       }}
     >
-      {/* Clean 3D Artwork Frame (Zero Falling Star Clutter) */}
-      <div style={{ overflow: 'hidden', position: 'relative' }}>
-        <img
-          src={assetUrl(cfg.src)}
-          alt={cfg.alt}
-          className="story-scene-motion"
-          style={{
-            width: '100%',
-            aspectRatio: '4 / 3',
-            objectFit: 'cover',
-            display: 'block',
-            transformOrigin: 'center center',
-          }}
-        />
+      {/* Stacked Pre-Decoded 3D Artwork Frame (Zero Flicker / Instant Chapter Switching) */}
+      <div style={{ overflow: 'hidden', position: 'relative', width: '100%', aspectRatio: '4 / 3' }}>
+        {Object.entries(SCENE_CONFIG).map(([key, item]) => {
+          const isCurrent = key === sceneType;
+          return (
+            <img
+              key={key}
+              src={assetUrl(item.src)}
+              alt={item.alt}
+              loading="eager"
+              decoding="sync"
+              fetchPriority={isCurrent ? 'high' : 'auto'}
+              className={isCurrent ? 'story-scene-motion' : undefined}
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                display: 'block',
+                transformOrigin: 'center center',
+                opacity: isCurrent ? 1 : 0,
+                pointerEvents: isCurrent ? 'auto' : 'none',
+                transition: 'opacity 0.25s ease',
+              }}
+            />
+          );
+        })}
 
         {/* Subtle Top-Left Live Tag */}
         <div

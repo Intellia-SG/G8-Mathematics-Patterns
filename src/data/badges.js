@@ -13,7 +13,7 @@ export const BADGES = [
     id: 'city-restorer',
     title: 'Pattern City Hero',
     icon: '🏙️',
-    description: 'Restored Pattern City across all 5 Story chapters with Tanvi & Byte.',
+    description: 'Restored Pattern City across all 5 Story chapters with Alex & Byte.',
   },
   {
     id: 'lab-scientist',
