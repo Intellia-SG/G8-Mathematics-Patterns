@@ -142,6 +142,34 @@ button, input, textarea, select {
   100% { transform: scale(1); opacity: 1; }
 }
 
+@keyframes gentleSceneZoom {
+  0%, 100% { transform: scale(1.01) translateY(0px); }
+  50% { transform: scale(1.045) translateY(-3px); }
+}
+
+@keyframes holoSweep {
+  0% { transform: translateX(-110%) skewX(-18deg); opacity: 0; }
+  35% { opacity: 0.42; }
+  70% { opacity: 0.18; }
+  100% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
+}
+
+@keyframes floatSparkle {
+  0%, 100% { transform: translateY(0px) scale(0.9); opacity: 0.45; }
+  50% { transform: translateY(-12px) scale(1.25); opacity: 1; }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.55); }
+  70% { transform: scale(1.03); box-shadow: 0 0 0 10px rgba(250, 204, 21, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+}
+
+.story-scene-motion { animation: gentleSceneZoom 9s ease-in-out infinite; }
+.story-holo-sweep { animation: holoSweep 4.2s ease-in-out infinite; }
+.story-sparkle-float { animation: floatSparkle 2.8s ease-in-out infinite; }
+.story-pulse-ring { animation: pulseRing 2.2s ease-in-out infinite; }
+
 .animate-shake { animation: shake 0.4s ease-in-out; }
 .cell-pop { animation: cellPop 0.28s ease-out; }
 
@@ -981,5 +1009,5 @@ button, input, textarea, select {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .floating-symbol, .byte-mascot, .animate-shake, .cell-pop { animation: none !important; }
+  .floating-symbol, .byte-mascot, .animate-shake, .cell-pop, .story-scene-motion, .story-holo-sweep, .story-sparkle-float, .story-pulse-ring { animation: none !important; }
 }
