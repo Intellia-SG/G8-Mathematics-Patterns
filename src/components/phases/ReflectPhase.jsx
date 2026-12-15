@@ -29,7 +29,7 @@ export default function ReflectPhase({
   useEffect(() => {
     if (audioEnabled) {
       speakByteLine(
-        `Welcome to Phase 5 Reflect! You hold the rank of ${rank.title} with ${totalStars} stars!`,
+        'Welcome to Phase 5 Reflect! Explore your stars, badges, and final pattern check!',
         'celebration',
         true
       );

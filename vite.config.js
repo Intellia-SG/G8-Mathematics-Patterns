@@ -16,8 +16,8 @@ export default defineConfig(({ mode }) => {
           server.middlewares.use('/api/elevenlabs', async (req, res) => {
             const currentEnv = loadEnv(mode, process.cwd(), '');
             const liveKey = (
-              process.env.ELEVENLABS_API_KEY ||
               currentEnv.ELEVENLABS_API_KEY ||
+              process.env.ELEVENLABS_API_KEY ||
               ''
             ).trim();
 

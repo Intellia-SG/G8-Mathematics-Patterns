@@ -139,8 +139,9 @@ export const playBuzz = () => playSFX('wrong');
 export async function getAudioUrl(text, style = 'statement') {
   if (!text || typeof text !== 'string') return null;
 
-  if (audioMap && audioMap[text]) {
-    return assetUrl(audioMap[text]);
+  const spoken = toSpokenText(text);
+  if (audioMap && (audioMap[text] || audioMap[spoken])) {
+    return assetUrl(audioMap[text] || audioMap[spoken]);
   }
   if (proxyUnavailable) return null;
 
@@ -148,7 +149,6 @@ export async function getAudioUrl(text, style = 'statement') {
   if (sessionCache.has(key)) return sessionCache.get(key);
   if (inflight.has(key)) return inflight.get(key);
 
-  const spoken = toSpokenText(text);
   const proxyUrl = assetUrl('api/elevenlabs');
 
   const p = (async () => {
@@ -231,8 +231,13 @@ function speakBrowserFallback(text, token) {
       }
       try {
         const utter = new SpeechSynthesisUtterance(toSpokenText(text));
-        utter.rate = 0.96;
-        utter.pitch = 1.05;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const preferred = voices.find((v) =>
+          /alice|natural|aria|jenny|samantha|zira|google.*female|uk english female/i.test(v.name)
+        );
+        if (preferred) utter.voice = preferred;
+        utter.rate = 0.98;
+        utter.pitch = 1.06;
         utter.onend = () => resolve();
         utter.onerror = () => resolve();
         window.speechSynthesis.speak(utter);
